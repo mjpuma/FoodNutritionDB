@@ -1,5 +1,11 @@
 # FoodNutritionDB
 
+<p align="center">
+  <a href="https://mjpuma.github.io/FoodNutritionDB/"><img src="FoodNutritionDB%20Badge%20Logo.png" alt="FoodNutritionDB logo" width="640"></a>
+</p>
+
+**[Explore FoodNutritionDB](https://mjpuma.github.io/FoodNutritionDB/)**
+
 A reproducible research framework for food composition, agricultural commodity conversion and emergency nutrition.
 
 ## Scientific premise
