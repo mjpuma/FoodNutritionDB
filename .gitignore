@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+raw/
+private/
+processed/
+results/
+data/
+*.zip
+*.xlsx
+*.xls
+*.sqlite
+*.sqlite3
+*.db
+.env
