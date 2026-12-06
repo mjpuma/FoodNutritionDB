@@ -41,3 +41,19 @@ The archived WatershedFood national reconciliation table (linked above; Git blob
 Recovery is a multiplier on the **origin of production**, not a claim about where the crop is milled or consumed. When recovery and composition are common to the basin and the rest of Cambodia, the basin's share of potential milled output stays 84.55%: the factors cancel. Assigning the two recovery rates to the basin and the rest of Cambodia in opposite directions gives a scenario range of 83.92%–85.17%. That is a two-rate sensitivity, not a confidence interval. No allocation to exports, feed, stocks, or local diets is modeled.
 
 Before treating the nutrient quantities as more than scenario estimates, verify moisture compatibility, edible broken rice recovery and the relevance of the selected rice composition to Cambodian varieties. This case does not alter WatershedFood inputs or results.
+
+
+## U.S. benchmark: Mississippi basin
+
+USDA's [October 2021 WASDE, U.S. Rice Supply and Use, p. 14](https://esmis.nal.usda.gov/sites/default/release-files/3t945q76s/cc08jf37b/vx022d918/wasde1021.pdf#page=14) reports 227.6 million U.S. hundredweight of rough rice for 2020/21, or 10.324 million metric tonnes (100 lb per hundredweight). That agrees with the archived 2020 FAOSTAT denominator of 10.320 million tonnes to about 0.04%. The circa-2020 MapSPAM U.S. total of 9.137 million tonnes is instead close to the 2019–2021 FAOSTAT average of 9.127 million tonnes (0.11% higher). This supports the paddy basis and shows why comparing unlike time windows can produce an apparent disagreement. It does not validate spatial allocation.
+
+WASDE uses a **70% total milling yield**, which includes whole and broken kernels. The [University of Arkansas 2020 Rice Research Verification Program, report pp. 19–20](https://bpb-us-e1.wpmucdn.com/wordpressua.uark.edu/dist/3/599/files/2025/10/676_BR_Wells_Arkansas_Rice_Research_Studies_2020.pdf) reported **69% total milled rice and 60% head rice** on average across nine program fields. The Arkansas fields support the plausibility of the national accounting assumption, but are not a representative basin sample. Head-rice recovery is a different endpoint.
+
+The [WatershedFood integrated grain table](https://github.com/mjpuma/WatershedFood/blob/main/watershed_report/tables/integrated_grain_rows.csv) (Git blob `0a88b164ae9c8fcdfe2809a964ce16abf362d9a7`) assigns 5,626,240.00 tonnes of modeled rough rice to the U.S. Mississippi basin. Applying the same composition record used in the Cambodia experiment isolates the recovery effect; it does not establish that the USDA composite represents each locally grown variety.
+
+| Scenario | Milling recovery | Million tonnes potential raw milled rice | Trillion kcal, illustrative |
+|---|---:|---:|---:|
+| Arkansas nine-field mean | 69% | 3.882 | 14.17 |
+| USDA U.S. accounting rate | 70% | 3.938 | 14.38 |
+
+For a stronger spatial test, intersect the same watershed polygon with county boundaries and reconcile MapSPAM values against matching 2019–2021 NASS county reports, beginning with [Arkansas’s published 2020–2021 rice estimates](https://www.nass.usda.gov/Statistics_by_State/Arkansas/Publications/County_Estimates/2020-2021/21_AR_rice.pdf) and its 2019 estimates. Use full counties to anchor the comparison, flag split counties and withheld estimates, and avoid assuming uniform within-county production. Check whether the same county estimates informed MapSPAM before treating agreement as independent validation. Do not transfer the U.S. recovery to Cambodia.
