@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "status": "illustrative_composition_equivalent_not_dietary_or_model_input",
+  "source": "USDA FoodData Central SR Legacy 2018-04, as screened by FoodNutritionDB",
+  "source_archive_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "nutrient_id": "1008",
+  "unit": "kcal_per_100g",
+  "factors": {
+    "rice_milled": {"food_id":"169756","observation_id":"1467262","food":"Rice, white, long-grain, regular, raw, unenriched","kcal_per_100g":365.0},
+    "wheat_grain": {"food_id":"168890","observation_id":"1396767","food":"Wheat, hard red winter","kcal_per_100g":327.0},
+    "maize_grain": {"food_id":"170288","observation_id":"1509840","food":"Corn grain, yellow","kcal_per_100g":365.0}
+  },
+  "paddy_scenarios": {
+    "watershed_rice_pilot": {
+      "USA":{"fraction":0.70,"source":"https://esmis.nal.usda.gov/sites/default/release-files/3t945q76s/cc08jf37b/vx022d918/wasde1021.pdf#page=14"},
+      "KHM":{"fraction":0.61,"source":"https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Grain+and+Feed+Annual_Phnom+Penh_Cambodia_04-01-2021.pdf#page=2"}
+    }
+  }
+}

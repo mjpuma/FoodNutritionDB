@@ -32,3 +32,8 @@ See [rights policy](docs/rights.md), [methods](docs/methods.md) and [roadmap](do
 
 ## Citation
 See CITATION.cff. A versioned DOI is planned after scientific and legal release review. No DOI has yet been assigned.
+
+
+## Reporting across models
+
+The [versioned energy reporter](docs/model-energy-reporting.md) adds illustrative kcal equivalents to FSC, WatershedFood, AgRichterScale and Virtual Water Trade reports without changing their inputs or model logic.
