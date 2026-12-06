@@ -1,0 +1,41 @@
+name: Build public USDA explorer data
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/build-explorer.yml
+      - foodnutrition/build_explorer.py
+permissions:
+  contents: write
+concurrency:
+  group: usda-explorer-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download pinned official USDA releases
+        run: |
+          curl --fail --location --retry 3 --max-time 180 'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip' -o /tmp/foundation.zip
+          curl --fail --location --retry 3 --max-time 180 'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip' -o /tmp/legacy.zip
+      - name: Screen and generate public reference tables
+        run: python foodnutrition/build_explorer.py /tmp/foundation.zip /tmp/legacy.zip docs/reference
+      - name: Save build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: USDA-explorer-reference
+          path: docs/reference/
+      - name: Commit allowlisted USDA outputs only
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/reference/manifest.json docs/reference/foods.json docs/reference/nutrients.json docs/reference/methods.json docs/reference/observations.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Build source-screened USDA public explorer tables'
+          git push origin HEAD:main
