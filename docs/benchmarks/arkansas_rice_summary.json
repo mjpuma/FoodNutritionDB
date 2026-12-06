@@ -1,0 +1,107 @@
+{
+  "rice_band": 2,
+  "state_nass_t": 4286447.8965,
+  "state_mapspam_t": 4269173.698426579,
+  "state_ratio": 0.9959700436140784,
+  "cell_closure_max_fraction": 2.922319810583218e-07,
+  "tonne_closure": 7.408764213323593e-05,
+  "complete_n": 14,
+  "complete_share_of_nass": 0.6513262786596122,
+  "complete_share_of_mapspam": 0.6490968634950253,
+  "complete_mapspam_t": 2771107.257364149,
+  "complete_nass_t": 2791876.1570956674,
+  "complete_ratio": 0.9925609523621837,
+  "remainder_mapspam_t": 1498066.44106243,
+  "remainder_nass_t": 1494571.7394043324,
+  "same_set_2020_nass_t": 3261465.2180109997,
+  "median_ratio": 1.0106405418826991,
+  "median_absolute_pct_error": 7.626247527900065,
+  "spearman": 0.9208791208791209,
+  "count_within_20pct": 14,
+  "compared": [
+    {
+      "county": "Poinsett",
+      "mapspam_t": 338123.3987195271,
+      "nass_mean_t": 360862.96982633334,
+      "ratio": 0.9369855789920764
+    },
+    {
+      "county": "Jackson",
+      "mapspam_t": 241535.39204560962,
+      "nass_mean_t": 290193.27858033334,
+      "ratio": 0.8323259354153032
+    },
+    {
+      "county": "Arkansas",
+      "mapspam_t": 291535.5806187637,
+      "nass_mean_t": 283344.03379333334,
+      "ratio": 1.0289102499027918
+    },
+    {
+      "county": "Lonoke",
+      "mapspam_t": 261721.38329093903,
+      "nass_mean_t": 259908.42800999997,
+      "ratio": 1.006975361648793
+    },
+    {
+      "county": "Clay",
+      "mapspam_t": 215728.16774394532,
+      "nass_mean_t": 251864.72331533334,
+      "ratio": 0.8565239502550532
+    },
+    {
+      "county": "Cross",
+      "mapspam_t": 281120.4083584364,
+      "nass_mean_t": 247631.19452866665,
+      "ratio": 1.1352382679149615
+    },
+    {
+      "county": "Prairie",
+      "mapspam_t": 198232.93226043708,
+      "nass_mean_t": 211933.47500966664,
+      "ratio": 0.9353545127847092
+    },
+    {
+      "county": "Jefferson",
+      "mapspam_t": 189266.89792827345,
+      "nass_mean_t": 193200.11012866665,
+      "ratio": 0.9796417704018192
+    },
+    {
+      "county": "Woodruff",
+      "mapspam_t": 218196.4226845687,
+      "nass_mean_t": 188739.78515699998,
+      "ratio": 1.1560701020352744
+    },
+    {
+      "county": "St. Francis",
+      "mapspam_t": 138246.52216595682,
+      "nass_mean_t": 139041.18115066667,
+      "ratio": 0.9942847221367549
+    },
+    {
+      "county": "Monroe",
+      "mapspam_t": 136273.27874040295,
+      "nass_mean_t": 124511.10556499999,
+      "ratio": 1.094466859980314
+    },
+    {
+      "county": "Desha",
+      "mapspam_t": 102832.48704159875,
+      "nass_mean_t": 90038.08544499999,
+      "ratio": 1.1420998851026687
+    },
+    {
+      "county": "Chicot",
+      "mapspam_t": 76496.19019867895,
+      "nass_mean_t": 75417.29138533333,
+      "ratio": 1.0143057221166052
+    },
+    {
+      "county": "Lincoln",
+      "mapspam_t": 81798.19556701127,
+      "nass_mean_t": 75190.49520033333,
+      "ratio": 1.0878794633427105
+    }
+  ]
+}

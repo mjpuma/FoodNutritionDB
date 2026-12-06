@@ -57,3 +57,5 @@ The [WatershedFood integrated grain table](https://github.com/mjpuma/WatershedFo
 | USDA U.S. accounting rate | 70% | 3.938 | 14.38 |
 
 For a stronger spatial test, intersect the same watershed polygon with county boundaries and reconcile MapSPAM values against matching 2019–2021 NASS county reports, beginning with [Arkansas’s published 2020–2021 rice estimates](https://www.nass.usda.gov/Statistics_by_State/Arkansas/Publications/County_Estimates/2020-2021/21_AR_rice.pdf) and its 2019 estimates. Use full counties to anchor the comparison, flag split counties and withheld estimates, and avoid assuming uniform within-county production. Check whether the same county estimates informed MapSPAM before treating agreement as independent validation. Do not transfer the U.S. recovery to Cambodia.
+
+The follow-up [Arkansas county benchmark](benchmarks/arkansas-rice.md) compares the raster with three-year USDA county estimates on whole county geometries.
