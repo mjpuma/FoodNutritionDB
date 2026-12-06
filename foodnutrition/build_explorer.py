@@ -1,0 +1,65 @@
+"""Build public USDA-only explorer data from two official release archives."""
+import csv, hashlib, io, json, math, sys, zipfile
+from collections import Counter
+from pathlib import Path
+
+def build(paths, out):
+    out.mkdir(parents=True, exist_ok=True)
+    foods=[]; nutrients={}; methods={}; observations=[]; counts=Counter(); sources=[]
+    seen=set(); observation_ids=set()
+    for path,kind,release in zip(paths,["foundation_food","sr_legacy_food"],["2026-10 (CSV v2)","2018-04"]):
+        sources.append(dict(file=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),type=kind,release=release))
+        with zipfile.ZipFile(path) as z:
+            if z.testzip(): raise ValueError("Corrupt ZIP")
+            def read(name):
+                matches=[p for p in z.namelist() if p.rsplit("/",1)[-1]==name+".csv"]
+                if len(matches)!=1: raise ValueError("Missing/ambiguous "+name)
+                return list(csv.DictReader(io.TextIOWrapper(z.open(matches[0]),encoding="utf-8-sig")))
+            def index(name,key):
+                rows=read(name); d={r[key]:r for r in rows}
+                if len(d)!=len(rows) or "" in d: raise ValueError("Duplicate or blank "+name)
+                return d
+            f=index("food","fdc_id"); n=index("nutrient","id"); m=index("food_nutrient_derivation","id"); meta=index(kind,"fdc_id")
+            cats=index("food_category","id")
+            accepted=set()
+            for r in read("food_nutrient"):
+                if r["fdc_id"] not in f or r["nutrient_id"] not in n: raise ValueError("Orphan observation")
+                food=f[r["fdc_id"]]
+                if food["data_type"]!=kind: continue
+                counts["input"]+=1
+                key=(r["fdc_id"],r["nutrient_id"])
+                if key in seen or r["id"] in observation_ids: raise ValueError("Duplicate observation")
+                seen.add(key); observation_ids.add(r["id"])
+                nu=n[r["nutrient_id"]]; method=m.get(r.get("derivation_id"),{}); unit=nu["unit_name"]
+                try: amount=float(r["amount"])
+                except (ValueError,TypeError): amount=float("nan")
+                limits={"G":100,"MG":100000,"UG":100000000,"KCAL":900,"kJ":3766}
+                if r["fdc_id"] not in meta: reason="missing_metadata"
+                elif unit not in limits: reason="unit_outside_scope"
+                elif not math.isfinite(amount) or amount<=0: reason="nonpositive_or_invalid"
+                elif amount>limits[unit]: reason="physical_bound"
+                elif r.get("loq","").strip(): reason="loq_review"
+                elif method.get("code") not in {"A","NC","NP","AS","NR"}: reason="derivation_review"
+                else: reason=None
+                if reason: counts[reason]+=1; continue
+                nid=r["nutrient_id"]; mid=r["derivation_id"]
+                nv=[nu["name"],unit]
+                mv=[method["code"],method["description"]]
+                if nid in nutrients and nutrients[nid]!=nv: raise ValueError("Conflicting nutrient definition")
+                if mid in methods and methods[mid]!=mv: raise ValueError("Conflicting method definition")
+                nutrients[nid]=nv; methods[mid]=mv
+                observations.append([r["fdc_id"],nid,amount,mid,r["id"],r.get("data_points",""),r.get("min",""),r.get("max",""),r.get("footnote","")])
+                accepted.add(r["fdc_id"]); counts["accepted"]+=1
+            if not accepted: raise ValueError("No accepted food profiles")
+            for fid in sorted(accepted):
+                r=f[fid]
+                foods.append([fid,r["description"],kind,cats.get(r.get("food_category_id"),{}).get("description","Unclassified"),r.get("publication_date",""),meta[fid].get("footnote","")])
+    if len({f[0] for f in foods})!=len(foods): raise ValueError("Duplicate food identity")
+    manifest=dict(source="USDA FoodData Central",license="CC0-1.0",sources=sources,counts=dict(counts),foods=len(foods),nutrients=len(nutrients),status="source-screened, not model-approved",basis="per 100 g edible food as described; special moisture bases may apply",food_fields=["fdc_id","description","data_type","category","publication_date","footnote"],observation_fields=["fdc_id","nutrient_id","amount","derivation_id","source_record_id","data_points","min","max","footnote"])
+    for name,obj in [("manifest",manifest),("foods",foods),("nutrients",nutrients),("methods",methods),("observations",observations)]:
+        (out/(name+".json")).write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"),allow_nan=False))
+    print(json.dumps(manifest,indent=2))
+
+if __name__=="__main__":
+    if len(sys.argv)!=4: raise SystemExit("usage: build_explorer.py FOUNDATION.zip SR_LEGACY.zip OUTPUT")
+    build([Path(sys.argv[1]),Path(sys.argv[2])],Path(sys.argv[3]))
