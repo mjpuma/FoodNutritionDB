@@ -6,7 +6,7 @@ from pathlib import Path
 def build(paths, out):
     out.mkdir(parents=True, exist_ok=True)
     foods=[]; nutrients={}; methods={}; observations=[]; counts=Counter(); sources=[]
-    seen=set(); observation_ids=set()
+    seen=set(); observation_ids=set(); quarantine=[]
     for path,kind,release in zip(paths,["foundation_food","sr_legacy_food"],["2026-10 (CSV v2)","2018-04"]):
         sources.append(dict(file=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),type=kind,release=release))
         with zipfile.ZipFile(path) as z:
@@ -35,9 +35,18 @@ def build(paths, out):
             cats=index("food_category","id")
             accepted=set()
             for r in read("food_nutrient"):
-                if r["fdc_id"] not in f or r["nutrient_id"] not in n: raise ValueError("Orphan observation")
+                counts["archive_rows"]+=1
+                missing_food=r["fdc_id"] not in f
+                missing_nutrient=r["nutrient_id"] not in n
+                if missing_food or missing_nutrient:
+                    reason="orphan_both" if missing_food and missing_nutrient else ("orphan_food" if missing_food else "orphan_nutrient")
+                    counts[reason]+=1
+                    quarantine.append([kind,r["id"],r["fdc_id"],r["nutrient_id"],reason])
+                    continue
                 food=f[r["fdc_id"]]
-                if food["data_type"]!=kind: continue
+                if food["data_type"]!=kind:
+                    counts["other_data_type"]+=1
+                    continue
                 counts["input"]+=1
                 key=(r["fdc_id"],r["nutrient_id"])
                 if key in seen or r["id"] in observation_ids: raise ValueError("Duplicate observation")
@@ -67,6 +76,12 @@ def build(paths, out):
                 r=f[fid]
                 foods.append([fid,r["description"],kind,cats.get(r.get("food_category_id"),{}).get("description","Unclassified"),r.get("publication_date",""),meta[fid].get("footnote","")])
     if len({f[0] for f in foods})!=len(foods): raise ValueError("Duplicate food identity")
+    if counts["archive_rows"] != counts["input"]+counts["other_data_type"]+len(quarantine):
+        raise ValueError("Archive row accounting mismatch")
+    if counts["input"] != sum(counts[k] for k in ("accepted","missing_metadata","unit_outside_scope","nonpositive_or_invalid","physical_bound","loq_review","derivation_review")):
+        raise ValueError("Screening row accounting mismatch")
+    (out/"quarantine.json").write_text(json.dumps({"fields":["dataset","source_record_id","fdc_id","nutrient_id","reason"],"rows":quarantine},separators=(",",":")))
+    print("Orphan audit:",json.dumps({"counts":{k:v for k,v in counts.items() if k.startswith("orphan_")},"distinct_food_ids":len({r[2] for r in quarantine if r[4]!="orphan_nutrient"}),"distinct_nutrient_ids":len({r[3] for r in quarantine if r[4]!="orphan_food"})}))
     manifest=dict(source="USDA FoodData Central",license="CC0-1.0",sources=sources,counts=dict(counts),foods=len(foods),nutrients=len(nutrients),status="source-screened, not model-approved",basis="per 100 g edible food as described; special moisture bases may apply",food_fields=["fdc_id","description","data_type","category","publication_date","footnote"],observation_fields=["fdc_id","nutrient_id","amount","derivation_id","source_record_id","data_points","min","max","footnote"])
     for name,obj in [("manifest",manifest),("foods",foods),("nutrients",nutrients),("methods",methods),("observations",observations)]:
         (out/(name+".json")).write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"),allow_nan=False))
