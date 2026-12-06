@@ -21,8 +21,20 @@ jobs:
           python-version: '3.12'
       - name: Download pinned official USDA releases
         run: |
-          curl --fail --location --retry 3 --max-time 180 'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip' -o /tmp/foundation.zip
-          curl --fail --location --retry 3 --max-time 180 'https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip' -o /tmp/legacy.zip
+          set -euo pipefail
+          fetch_pinned() {
+            local url="$1" path="$2" digest="$3"
+            for candidate in "$url" "${url}?release_sha256=${digest}"; do
+              if curl --fail --location --retry 3 --max-time 180 -H "Cache-Control: no-cache" "$candidate" -o "$path" &&
+                echo "$digest  $path" | sha256sum --check; then
+                return 0
+              fi
+            done
+            echo "::error::Could not verify the pinned USDA archive: $url"
+            return 1
+          }
+          fetch_pinned "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip" /tmp/foundation.zip c3158a5d1b758f56ef20ec76d93603d2bf872e739d51f5f3079e3ef46181351a
+          fetch_pinned "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip" /tmp/legacy.zip b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0
       - name: Screen and generate public reference tables
         run: python foodnutrition/build_explorer.py /tmp/foundation.zip /tmp/legacy.zip docs/reference
       - name: Save build artifact

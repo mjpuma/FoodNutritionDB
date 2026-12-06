@@ -25,3 +25,8 @@ Use population-specific nutrient requirements, lower and upper constraints, food
 5. Release checks and independent scientific review.
 
 The software currently implements interval classification and a generic robust linear program; no real emergency diet or crop factor is approved.
+
+
+### USDA release identities
+
+The public build verifies the SHA-256 of each pinned USDA archive before processing it. The Foundation and SR Legacy dictionaries differ for nutrient identifiers 1063, 1406, 1408, 2000, 2061 and 2062. Their analytical keys are qualified by dataset so these observations are not treated as equivalent. The original USDA ID remains in `source_nutrient_id`. This is a source-screened reference, not a harmonized nutrient crosswalk.
