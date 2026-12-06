@@ -1,5 +1,7 @@
 # Cereal composition pilot: wheat, maize and rice
 
+**Explorer update:** This audit records the initial screening behavior. The explorer now shows eligible USDA rows with blank derivation metadata and flags them. Dashes below describe the original screened snapshot; the underlying source values and model-review gate are unchanged.
+
 **Status: candidate comparison for scientific review.** These are USDA food-composition observations, not conversion factors per tonne of harvested crop. This pilot does not approve values for WatershedFood, infer missing nutrients, or estimate food available for consumption.
 
 ## Traceable observations

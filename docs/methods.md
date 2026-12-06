@@ -4,7 +4,7 @@ Use source nutrient identifiers, units, exact food descriptions, measurement bas
 
 ## Zero and missing values
 
-A missing observation is unknown. A zero associated with positive limit of quantification is a censored interval [0, LOQ], not exact zero. A reported zero without LOQ requires documented evidence before it may be treated as exact. Positive observations also require source-specific derivation, range and basis review.
+A missing observation is unknown. A zero associated with positive limit of quantification is a censored interval [0, LOQ], not exact zero. A reported zero without LOQ requires documented evidence before it may be treated as exact. The explorer retains positive USDA observations with a blank derivation identifier when all other screening checks pass. It displays them as derivation not documented, preserves the blank source identifier, and reports their count as a subset of accepted rows. Nonblank unsupported derivations remain excluded. Inclusion in the explorer does not approve the row for modeling; review the sources, measurement basis and intended use when constructing model inputs.
 
 The interval utilities in this repository are not an approval engine: input evidence and its provenance must be reviewed externally. No inference from food names alone is permitted.
 

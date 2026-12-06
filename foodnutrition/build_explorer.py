@@ -55,7 +55,7 @@ def build(paths, out):
                 key=(r["fdc_id"],r["nutrient_id"])
                 if key in seen or r["id"] in observation_ids: raise ValueError("Duplicate observation")
                 seen.add(key); observation_ids.add(r["id"])
-                nu=n[r["nutrient_id"]]; method=m.get(r.get("derivation_id"),{}); unit=nu["unit_name"]
+                nu=n[r["nutrient_id"]]; mid=(r.get("derivation_id") or "").strip(); method=m.get(mid,{}); unit=nu["unit_name"]
                 try: amount=float(r["amount"])
                 except (ValueError,TypeError): amount=float("nan")
                 limits={"G":100,"MG":100000,"UG":100000000,"KCAL":900,"kJ":3766}
@@ -64,18 +64,19 @@ def build(paths, out):
                 elif not math.isfinite(amount) or amount<=0: reason="nonpositive_or_invalid"
                 elif amount>limits[unit]: reason="physical_bound"
                 elif (r.get("loq") or "").strip(): reason="loq_review"
-                elif method.get("code") not in {"A","NC","NP","AS","NR"}: reason="derivation_review"
+                elif mid and method.get("code") not in {"A","NC","NP","AS","NR"}: reason="derivation_review"
                 else: reason=None
                 if reason: counts[reason]+=1; continue
-                source_nid=r["nutrient_id"]; mid=r["derivation_id"]
+                source_nid=r["nutrient_id"]
                 nid=f"{kind}:{source_nid}" if source_nid in RELEASE_SCOPED_NUTRIENT_IDS else source_nid
                 nv=[nu["name"],unit]
-                mv=[method["code"],method["description"]]
+                mv=[method["code"],method["description"]] if mid else ["", "USDA-reported; derivation not documented"]
                 if nid in nutrients and nutrients[nid]!=nv: raise ValueError("Conflicting nutrient definition")
                 if mid in methods and methods[mid]!=mv: raise ValueError("Conflicting method definition")
                 nutrients[nid]=nv; methods[mid]=mv
                 observations.append([r["fdc_id"],nid,amount,mid,r["id"],r.get("data_points",""),r.get("min",""),r.get("max",""),r.get("footnote",""),source_nid])
                 accepted.add(r["fdc_id"]); counts["accepted"]+=1
+                if not mid: counts["accepted_without_derivation"]+=1
             if not accepted: raise ValueError("No accepted food profiles")
             for fid in sorted(accepted):
                 r=f[fid]
