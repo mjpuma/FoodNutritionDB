@@ -4,7 +4,7 @@ Follow-up to the [wheat extraction pilot](README.md). This checks the provenance
 
 ## What the current lookup means
 
-The [commit that introduced the factor table](https://github.com/mjpuma/FoodShockCascadeModel/commit/fdbd2c9903b00def17b774e427d83fb5b1d1277f) labels FAOSTAT item 20 (Bread) as 0.90 tonnes of wheat equivalent per tonne of bread. The entry and commit do not cite a derivation. The separate flour row assumes 0.78 tonnes of flour per tonne of wheat. Taken together and interpreted as a gross two-stage process, these imply 1/(0.90 × 0.78) = **1.425 tonnes of bread per tonne of flour**. This is an implication of those numbers, not proof of how the factor was originally chosen.
+The [commit that introduced the factor table](https://github.com/mjpuma/FoodShockCascadeModel/commit/fdbd2c9903b00def17b774e427d83fb5b1d1277f) labels FAOSTAT item 20 (Bread) as 0.90 tons of wheat equivalent per ton of bread. The entry and commit do not cite a derivation. The separate flour row assumes 0.78 tons of flour per ton of wheat. Taken together and interpreted as a gross two-stage process, these imply 1/(0.90 × 0.78) = **1.425 tons of bread per ton of flour**. This is an implication of those numbers, not proof of how the factor was originally chosen.
 
 ## Recovered extraction workbook and kcal inputs
 
@@ -17,9 +17,9 @@ The [legacy FSC calorie table](https://github.com/mjpuma/FoodShockCascadeModel/b
 ## A second benchmark
 
 - **Milling:** [USDA NASS, North American Flour Milling Products 2020 Summary, p. 4](https://esmis.nal.usda.gov/sites/default/release-files/n87100088/fx71bs63x/tq57pw69h/cairus21.pdf#page=4). U.S. production of 425.797 million hundredweight divided by 917.978 million bushels ground, using 100 lb per hundredweight and [60 lb per wheat bushel](https://www.ers.usda.gov/media/7780/ah-697.pdf?v=94694#page=45), yields **77.31%**. Excluding durum yields **77.19%**. These are aggregate realized ratios, not flour-specific recipe yields.
-- **Baking:** [Belcar et al. (2022), Table 3](https://journal.pan.olsztyn.pl/pdf-147796-82194?filename=82194.pdf#page=7). Plain wheat control loaves in the Polish lab study produced 1.338, 1.348 and 1.380 tonnes of cooled bread per tonne of flour (published on a 15% flour-moisture basis). These are measurements for particular loaves, not a survey of traded bread.
+- **Baking:** [Belcar et al. (2022), Table 3](https://journal.pan.olsztyn.pl/pdf-147796-82194?filename=82194.pdf#page=7). Plain wheat control loaves in the Polish lab study produced 1.338, 1.348 and 1.380 tons of cooled bread per ton of flour (published on a 15% flour-moisture basis). These are measurements for particular loaves, not a survey of traded bread.
 
-Combining the U.S. aggregate milling ratio and those lab baking yields gives **93.7–96.7 tonnes of gross wheat equivalent per 100 tonnes of bread**, versus 90 t under FSC. The same U.S. milling ratio paired with the 1.30 upper yield in the [FAO wheat tree](https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=722) gives 99.5 t. Conversely, 0.90 would require 1.437 t of cooled bread per tonne of flour at that milling ratio. This combination of independent evidence is a sensitivity, not a joint estimate or a calibration for U.S. or global trade. Bakers' recipes, ingredient shares, processing and moisture can change the factor; co-product allocation is a separate choice.
+Combining the U.S. aggregate milling ratio and those lab baking yields gives **93.7–96.7 tons of gross wheat equivalent per 100 tons of bread**, versus 90 t under FSC. The same U.S. milling ratio paired with the 1.30 upper yield in the [FAO wheat tree](https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=722) gives 99.5 t. Conversely, 0.90 would require 1.437 t of cooled bread per ton of flour at that milling ratio. This combination of independent evidence is a sensitivity, not a joint estimate or a calibration for U.S. or global trade. Bakers' recipes, ingredient shares, processing and moisture can change the factor; co-product allocation is a separate choice.
 
 ## What changing it would affect
 

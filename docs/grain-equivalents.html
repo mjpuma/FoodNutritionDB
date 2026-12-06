@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Browse sourced evidence for converting grain products to a consistent grain basis and see which factors are approved for model use.">
+<title>Grain-equivalent factors | FoodNutritionDB</title>
+<style>
+:root{--ink:#233d39;--muted:#53645e;--paper:#f7f5ec;--accent:#805327;--line:#d6ddd1;--panel:#fffdf7;--link:#235e52;--wash:#edf1e8}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}header,main,footer{max-width:1120px;margin:auto;padding:27px 24px}header,footer{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:0}nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}a{color:var(--link);text-underline-offset:.18em;overflow-wrap:anywhere}h1,h2{font-family:Georgia,serif;margin:0}h1{font-size:clamp(2.45rem,6vw,4rem);line-height:1.05;margin:8px 0 13px}h2{font-size:1.57rem}p{margin:.45rem 0;max-width:75ch}.eyebrow{margin:24px 0 0;color:var(--accent);font-size:.78rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.dek{max-width:72ch;font-size:1.04rem}.note{border-left:4px solid #986839;background:#eee9db;padding:12px 16px;margin:0 0 21px}.small{font-size:.88rem;color:var(--muted)}label{display:block;font-weight:650}input,select{font:inherit;border:1px solid #89988e;border-radius:4px;color:var(--ink);background:#fff;padding:8px 10px;max-width:100%}.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px 18px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:12px 0}.filters input[type=search],.filters select{display:block;width:100%;margin-top:4px}.filters input[type=checkbox]{accent-color:var(--link)}.archive-toggle{grid-column:1/-1}.status{margin:10px 0}.table-shell{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}thead{background:var(--wash)}td,th{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{line-height:1.25}tbody tr:last-child>*{border-bottom:0}tbody th{font-weight:700}td{overflow-wrap:anywhere}td p,th p{margin:0}.details{margin-top:4px;font-size:.83rem;color:var(--muted)}.number{overflow-wrap:anywhere;font-size:1.08rem;font-weight:750;font-variant-numeric:tabular-nums}.status-tag{display:inline-block;background:#f3e8d9;color:#70451d;border-radius:4px;padding:2px 6px;font-size:.8rem;font-weight:750;line-height:1.4}.status-ok{background:#e4efe4;color:#285342}.archival{background:#f3f2ec}.archive-tag{background:#e9e7df;color:#494a3e}.reference-note{margin:18px 0 3px}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}:focus-visible{outline:3px solid #805327;outline-offset:3px}
+@media(max-width:700px){header,main,footer{padding:21px 16px}.filters{grid-template-columns:1fr}.table-shell{border:0;background:none;overflow:visible}table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:6px;margin:0 0 10px;background:var(--panel);padding:6px 10px}tbody tr.archival{background:#f3f2ec}tbody td,tbody th{display:block;border:0;padding:6px 2px;min-width:0}tbody tr>th{grid-column:1/-1;font-size:1.02rem;border-bottom:1px solid var(--line);margin-bottom:4px}tbody tr>td:nth-last-child(-n+2){grid-column:1/-1}tbody td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.035em}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="FoodNutritionDB navigation"><a href="./">FoodNutritionDB home</a><a href="explorer.html">Food composition explorer</a><a href="https://github.com/mjpuma/FoodNutritionDB">GitHub</a></nav>
+  <p class="eyebrow">Commodity conversion</p>
+  <h1>Grain-equivalent factors</h1>
+  <p class="dek">Find sourced estimates for translating grain products onto a common mass basis, such as flour to wheat grain equivalent or paddy to milled rice. These factors convert mass, not calories.</p>
+</header>
+<main>
+  <aside class="note"><p><strong>A sourced factor is not automatically approved for model use.</strong> Rates depend on the commodity form, processing method, and study context. This reference shows that evidence alongside its model review status. <a href="https://github.com/mjpuma/FoodNutritionDB/blob/main/docs/grain-equivalent-methods.md">Read the methods</a>.</p></aside>
+
+  <section aria-labelledby="factor-table-title">
+    <h2 id="factor-table-title">Browse factors</h2>
+    <div class="filters">
+      <div><label for="query">Search by crop, commodity, or form</label>
+        <input type="search" id="query" placeholder="e.g. wheat, flour, paddy" disabled>
+      </div>
+      <div><label for="crop">Grain</label>
+        <select id="crop" disabled><option value="">All grains</option></select>
+      </div>
+      <label class="archive-toggle"><input type="checkbox" id="legacy" disabled> Include archival model factors</label>
+    </div>
+    <p id="status" class="small status" role="status">Loading the grain-equivalent reference…</p>
+    <div id="table-shell" class="table-shell" hidden>
+      <table role="table">
+        <caption class="visually-hidden">Grain-equivalent evidence and model review status</caption>
+        <thead role="rowgroup"><tr role="row"><th scope="col">Commodity and basis</th><th scope="col">Grain-equivalent factor</th><th scope="col">Source rate or operation</th><th scope="col">Evidence and scope</th><th scope="col">Model review</th></tr></thead>
+        <tbody id="rows" role="rowgroup"></tbody>
+      </table>
+    </div>
+    <p id="version" class="small reference-note" hidden></p>
+    <noscript><p>JavaScript is required for the filterable table. <a href="reference/grain_equivalents.json">Open the grain-equivalent reference data</a>.</p></noscript>
+  </section>
+</main>
+<footer><p class="small">Multiply the product mass by its factor to obtain the mass on the stated target basis. The ratio is metric tons per metric ton and works the same way in million metric tons (MMT). For nutrient values, use the <a href="explorer.html">food composition explorer</a>.</p></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const query=byId('query'),crop=byId('crop'),legacy=byId('legacy'),rows=byId('rows'),status=byId('status'),shell=byId('table-shell'),version=byId('version');
+const string=v=>typeof v==='number'||typeof v==='string'?String(v):'';
+const pretty=v=>string(v).replace(/[_-]/g,' ').trim();
+const title=v=>{const t=pretty(v);return t?t[0].toUpperCase()+t.slice(1):''};
+const human={divide:'Divide by source rate',multiply:'Multiply by source rate',identity:'Same commodity basis'};
+let items=[];
+function p(parent,value,klass=''){
+  value=string(value);
+  if(!value)return;
+  const n=document.createElement('p');if(klass)n.className=klass;n.textContent=value;parent.append(n);
+}
+function linkable(raw){
+  if(typeof raw!=='string') return '';
+  try{const parsed=new URL(raw);return ['https:','http:'].includes(parsed.protocol)?parsed.href:'';}catch{return '';}
+}
+function sourceCell(cell,record){
+  const raw=record.source;
+  let label=string(raw), href=linkable(raw);
+  if(raw&&typeof raw==='object'){
+    label=string(raw.title||raw.label||raw.name||raw.citation);
+    href=linkable(raw.url||raw.href||raw.source_url);
+  }else if(href){label='Source data';}
+  href=href||linkable(record.source_url||record.url);
+  if(href){
+    const a=document.createElement('a');a.href=href;a.textContent=label||'Source data';cell.append(a);
+  }else{p(cell,label);}
+  p(cell,record.scope,'details');
+  p(cell,record.evidence,'details');
+}
+function td(row,label){const n=document.createElement('td');n.dataset.label=label;n.setAttribute('role','cell');row.append(n);return n}
+function candidateRow(item,record,archived){
+  const tr=document.createElement('tr');tr.setAttribute('role','row');if(archived)tr.className='archival';
+  const h=document.createElement('th');h.scope='row';h.setAttribute('role','rowheader');h.textContent=string(item.item)||title(item.crop);
+  const forms=[pretty(item.input_form),pretty(item.target_basis)].filter(Boolean);
+  p(h,forms.join(' → '),'details');tr.append(h);
+  const fac=td(tr,'Grain-equivalent factor');
+  p(fac,string(archived?item.legacy_factor:record.factor)||'—','number');
+  p(fac,archived?'Archival factor':'metric tons per metric ton of product','details');
+  const op=td(tr,'Rate or operation');
+  if(archived)p(op,'Historical model value');
+  else{
+    p(op,human[record.operation]||title(record.operation)||'—');
+    if(string(record.source_rate))p(op,'Source rate: '+string(record.source_rate),'details');
+  }
+  const ev=td(tr,'Evidence and scope');
+  if(archived){sourceCell(ev,{source_url:item.legacy_factor_source});p(ev,'Shown for reproducibility, not as a recommended input.','details');}
+  else sourceCell(ev,record);
+  const review=td(tr,'Model review');
+  const badge=document.createElement('span');badge.className='status-tag';
+  const state=string(item.review?.status);
+  if(archived){badge.textContent='Archive only';badge.classList.add('archive-tag');}
+  else{
+    const itemApproved=/^(approved|approved_for_model_use)$/i.test(state);
+    const approved=itemApproved&&item.review?.selected_candidate===record.id;
+    if(approved)badge.classList.add('status-ok');
+    badge.textContent=approved?'Approved for model use':itemApproved||state==='blocked'?'Not approved':title(state)||'Not approved';
+  }
+  review.append(badge);
+  if(!archived)p(review,item.review?.reason,'details');
+  return tr;
+}
+function normalized(v){return string(v).toLowerCase().replace(/[_-]/g,' ').trim();}
+function paint(){
+  const words=normalized(query.value).split(/\s+/).filter(Boolean);
+  const frag=document.createDocumentFragment();let visible=0, archives=0;
+  for(const item of items){
+    if(crop.value&&string(item.crop)!==crop.value)continue;
+    const base=[item.crop,item.cropid,item.item,item.input_form,item.target_basis];
+    const matches=(parts)=>{const haystack=normalized(parts.map(string).join(' '));return words.every(w=>haystack.includes(w));};
+    for(const record of (Array.isArray(item.candidates)?item.candidates:[])){
+      const src=typeof record.source==='object'&&record.source?Object.values(record.source):[record.source];
+      if(!matches([...base,record.operation,record.scope,record.evidence,...src]))continue;
+      frag.append(candidateRow(item,record,false));visible++;
+    }
+    if(legacy.checked&&string(item.legacy_factor)&&matches(base)){
+      frag.append(candidateRow(item,null,true));archives++;
+    }
+  }
+  rows.replaceChildren(frag);
+  shell.hidden=visible+archives===0;
+  const evidence=visible===1?'1 sourced candidate':visible+' sourced candidates';
+  status.textContent=shell.hidden?'No factors match these filters.':evidence+(legacy.checked?' · '+archives+' archival '+(archives===1?'factor':'factors'):'');
+}
+async function init(){
+  try{
+    const r=await fetch('reference/grain_equivalents.json');
+    if(!r.ok)throw Error('Could not fetch grain-equivalent reference: HTTP '+r.status);
+    const doc=await r.json();
+    if(!Array.isArray(doc.items))throw Error('Missing grain-equivalent items');
+    items=doc.items;
+    for(const value of [...new Set(items.map(x=>string(x.crop)).filter(Boolean))].sort((a,b)=>a.localeCompare(b))){
+      crop.add(new Option(title(value),value));
+    }
+    for(const control of [query,crop,legacy])control.disabled=false;
+    query.addEventListener('input',paint);crop.addEventListener('change',paint);legacy.addEventListener('change',paint);
+    if(string(doc.version)){
+      const uncovered=items.filter(x=>!x.candidates?.length).length;
+      version.textContent='Reference version '+string(doc.version)+' · '+items.length+' cataloged commodities'+(uncovered?' · '+uncovered+' without a sourced candidate':'')+' · ';
+      const a=document.createElement('a');a.href='reference/grain_equivalents.json';a.textContent='Source data (JSON)';version.append(a);version.hidden=false;
+    }
+    paint();
+  }catch(error){
+    status.replaceChildren('The reference could not be loaded. ');
+    const a=document.createElement('a');a.href='reference/grain_equivalents.json';a.textContent='Check the reference data';status.append(a);
+    console.error(error);
+  }
+}
+init();
+</script>
+</body>
+</html>

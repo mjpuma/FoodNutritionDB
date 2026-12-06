@@ -4,12 +4,12 @@
 
 ## Two different quantities
 
-For a loss of 100 metric tonnes of bread, the composition question is "how much food energy was in the bread?" The crop-equivalence question is "how much wheat would be needed to produce that bread under a stated process?" They use different inputs and answer different questions.
+For a loss of 100 metric tons of bread, the composition question is "how much food energy was in the bread?" The crop-equivalence question is "how much wheat would be needed to produce that bread under a stated process?" They use different inputs and answer different questions.
 
-- **Product energy:** product tonnes × 10,000 × that product's kcal per 100 g. The [pinned FoodNutritionDB snapshot](https://github.com/mjpuma/FoodNutritionDB/tree/b59dea4b28dcf8c23aae79f33b7919d62662f114/docs/reference) provides the three illustrative USDA SR Legacy observations. Record IDs, derivation IDs and units are in [pilot-energy-records.csv](pilot-energy-records.csv). These foods are representative examples, not linked samples of one mill or bakery.
-- **Gross wheat equivalent:** flour tonnes ÷ flour yield, or bread tonnes ÷ (flour yield × bread yield). The [FAO wheat commodity tree](https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=722) lists 0.79 tonnes of flour per tonne of wheat as its historical world reference (range 0.70–0.90) and 1.00–1.30 tonnes of bread per tonne of flour. Bread yield can exceed one because it is product mass per flour mass, not extraction from the grain alone. The midpoint, 1.15, is an illustrative scenario, not an estimated average. These figures are not today's country-specific or product-specific factors.
+- **Product energy:** product tons × 10,000 × that product's kcal per 100 g. The [pinned FoodNutritionDB snapshot](https://github.com/mjpuma/FoodNutritionDB/tree/b59dea4b28dcf8c23aae79f33b7919d62662f114/docs/reference) provides the three illustrative USDA SR Legacy observations. Record IDs, derivation IDs and units are in [pilot-energy-records.csv](pilot-energy-records.csv). These foods are representative examples, not linked samples of one mill or bakery.
+- **Gross wheat equivalent:** flour tons ÷ flour yield, or bread tons ÷ (flour yield × bread yield). The [FAO wheat commodity tree](https://www.fao.org/fileadmin/templates/ess/documents/methodology/tcf.pdf#page=722) lists 0.79 tons of flour per ton of wheat as its historical world reference (range 0.70–0.90) and 1.00–1.30 tons of bread per ton of flour. Bread yield can exceed one because it is product mass per flour mass, not extraction from the grain alone. The midpoint, 1.15, is an illustrative scenario, not an estimated average. These figures are not today's country-specific or product-specific factors.
 
-| 100 tonnes of | Energy of the product | Gross wheat equivalent |
+| 100 tons of | Energy of the product | Gross wheat equivalent |
 |---|---:|---:|
 | Hard red winter wheat grain | 327 million kcal | 100.0 t |
 | White unenriched flour | 364 million kcal | 126.6 t at 79% extraction |
@@ -23,7 +23,7 @@ Holding extraction at 79%, the published bread-yield range gives **97.4–126.6 
 
 ## What the FSC unit check establishes
 
-Using the [pinned FSC code and actual 2020 wheat trade network](https://github.com/mjpuma/FoodShockCascadeModel/tree/bdef7d679062b842f616aecb3c3cd51d6f8b42bf), the pilot ran stock-then-split in tonnes and kcal for two U.S. wheat production shocks (100 t and 5%), with reserves closed and open. It converted production, reserves, trade, domestic use and the shock on the same hard red winter wheat basis, and scaled the 1-tonne tolerance to 3.27 million kcal. All four paired runs converged in the same number of iterations with matching positive trade links. After converting back, the largest difference across the checked state arrays was **3.83 × 10⁻⁸ t**. See the [run results](fsc-unit-check.csv).
+Using the [pinned FSC code and actual 2020 wheat trade network](https://github.com/mjpuma/FoodShockCascadeModel/tree/bdef7d679062b842f616aecb3c3cd51d6f8b42bf), the pilot ran stock-then-split in tons and kcal for two U.S. wheat production shocks (100 t and 5%), with reserves closed and open. It converted production, reserves, trade, domestic use and the shock on the same hard red winter wheat basis, and scaled the 1-ton tolerance to 3.27 million kcal. All four paired runs converged in the same number of iterations with matching positive trade links. After converting back, the largest difference across the checked state arrays was **3.83 × 10⁻⁸ t**. See the [run results](fsc-unit-check.csv).
 
 This confirms the input conversion can preserve one crop's numerical behavior. It does not mean that bread, flour and wheat are interchangeable, nor does it simulate a disruption at a mill or bakery. To model a bread-supply shock directly, define the affected processing stage and how it connects to demand for flour and wheat. Preserve product rows before any crop aggregation. Do not convert already-caloric values again.
 

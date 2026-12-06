@@ -4,7 +4,7 @@
   <a href="https://mjpuma.github.io/FoodNutritionDB/"><img src="FoodNutritionDB%20Badge%20Logo.png" alt="FoodNutritionDB logo" width="640"></a>
 </p>
 
-**[Explore FoodNutritionDB](https://mjpuma.github.io/FoodNutritionDB/)**
+**[Explore food composition](https://mjpuma.github.io/FoodNutritionDB/explorer.html)** · **[Browse grain equivalents](https://mjpuma.github.io/FoodNutritionDB/grain-equivalents.html)**
 
 A reproducible research framework for food composition, agricultural commodity conversion and emergency nutrition.
 
@@ -18,6 +18,7 @@ Development repository, not a validated dataset release or operational feeding g
 - USDA FoodData Central: Foundation Foods and SR Legacy, with source identifiers and derivation metadata.
 - FAO nutrient conversion: local acquisition and analysis only, pending redistribution review.
 - Commodity crosswalks: MapSPAM and FAOSTAT, with explicit harvested versus edible mass basis.
+- [Grain-equivalent reference](docs/grain-equivalent-methods.md): sourced mass factors, extraction direction, scientific review, and matching FSC input tables.
 - Emergency diet optimization: population-specific requirements, nutrient intervals, logistical constraints and transparent infeasibility diagnostics.
 
 ## Data governance
@@ -35,6 +36,8 @@ See CITATION.cff. A versioned DOI is planned after scientific and legal release 
 
 
 ## Commodity conversion and reporting
+
+Use **metric tons** for mass and **MMT** for million metric tons. The grain-equivalent reference and the calorie composition reference answer different questions.
 
 The [versioned energy reporter](docs/model-energy-reporting.md) adds illustrative kcal equivalents to FSC, WatershedFood, AgRichterScale and Virtual Water Trade reports without changing their inputs or model logic.
 
