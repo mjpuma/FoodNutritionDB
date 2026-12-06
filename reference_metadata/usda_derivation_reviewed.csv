@@ -1,0 +1,6 @@
+"id","code","description"
+"1","A","Analytical"
+"4","AS","Summed"
+"49","NC","Calculated"
+"50","NP","Nutrient that is based on other nutrient/s; calculated by difference or summed (with or without activity factors) Ex. Proximate component other than CHO by difference. Vitamin A calculated from components when one of the component values is not source code 1 or 7"
+"51","NR","Nutrient that is based on other nutrient/s; value used directly, ex. Nut.#204 from Nut.#298"

@@ -19,7 +19,19 @@ def build(paths, out):
                 rows=read(name); d={r[key]:r for r in rows}
                 if len(d)!=len(rows) or "" in d: raise ValueError("Duplicate or blank "+name)
                 return d
-            f=index("food","fdc_id"); n=index("nutrient","id"); m=index("food_nutrient_derivation","id"); meta=index(kind,"fdc_id")
+            f=index("food","fdc_id"); n=index("nutrient","id"); meta=index(kind,"fdc_id")
+            # Fallback is restricted to the five explicitly reviewed derivations
+            # from the October 2026 full USDA extract supplied by the maintainer.
+            fallback=Path(__file__).resolve().parents[1]/"reference_metadata/usda_derivation_reviewed.csv"
+            if any(p.rsplit("/",1)[-1]=="food_nutrient_derivation.csv" for p in z.namelist()):
+                m=index("food_nutrient_derivation","id")
+                sources[-1]["derivation_metadata"]="embedded archive"
+            elif kind=="foundation_food":
+                with fallback.open(encoding="utf-8",newline="") as handle:
+                    m={r["id"]:r for r in csv.DictReader(handle)}
+                sources[-1]["derivation_metadata"]={"file":str(fallback.name),"sha256":hashlib.sha256(fallback.read_bytes()).hexdigest(),"origin":"USDA full October 2026 extract; reviewed subset of 5 codes","original_table_sha256":"5b6d38163f2dcf1e808181405e1e96dc20a1deaaa74ce915737745f1ccce6673"}
+            else:
+                raise ValueError("Legacy derivation metadata absent; cannot assume identifier stability across releases")
             cats=index("food_category","id")
             accepted=set()
             for r in read("food_nutrient"):
@@ -38,7 +50,7 @@ def build(paths, out):
                 elif unit not in limits: reason="unit_outside_scope"
                 elif not math.isfinite(amount) or amount<=0: reason="nonpositive_or_invalid"
                 elif amount>limits[unit]: reason="physical_bound"
-                elif r.get("loq","").strip(): reason="loq_review"
+                elif (r.get("loq") or "").strip(): reason="loq_review"
                 elif method.get("code") not in {"A","NC","NP","AS","NR"}: reason="derivation_review"
                 else: reason=None
                 if reason: counts[reason]+=1; continue
