@@ -27,6 +27,10 @@ Using the [pinned FSC code and actual 2020 wheat trade network](https://github.c
 
 This confirms the input conversion can preserve one crop's numerical behavior. It does not mean that bread, flour and wheat are interchangeable, nor does it simulate a disruption at a mill or bakery. To model a bread-supply shock directly, define the affected processing stage and how it connects to demand for flour and wheat. Preserve product rows before any crop aggregation. Do not convert already-caloric values again.
 
+## Follow-up audit
+
+The [bread factor audit](bread-factor-audit.md) traces the current coefficient, checks independent milling and baking evidence, and verifies how it changes a synthetic wheat-network edge.
+
 ## Reproduce
 
 In a scratch copy of this benchmark directory, download the public pinned FoodNutritionDB snapshots and the existing FSC factor table (only the small findings are committed here):
