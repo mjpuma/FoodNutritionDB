@@ -37,3 +37,5 @@ See CITATION.cff. A versioned DOI is planned after scientific and legal release 
 ## Reporting across models
 
 The [versioned energy reporter](docs/model-energy-reporting.md) adds illustrative kcal equivalents to FSC, WatershedFood, AgRichterScale and Virtual Water Trade reports without changing their inputs or model logic.
+
+See [Research Model Connections](https://mjpuma.github.io/model-connections.html) for the cross-project map.
