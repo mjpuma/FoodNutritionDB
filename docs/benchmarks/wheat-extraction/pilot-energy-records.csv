@@ -1,0 +1,4 @@
+product,fdc_id,description,source_dataset,energy_nutrient_id,observation_id,derivation_id,kcal_per_100g,kcal_per_t
+wheat_grain,168890,"Wheat, hard red winter",sr_legacy_food,1008,1396767,49,327.0,3270000.0
+wheat_flour,169761,"Wheat flour, white, all-purpose, unenriched",sr_legacy_food,1008,1467652,49,364.0,3640000.0
+bread,174924,"Bread, white, commercially prepared (includes soft bread crumbs)",sr_legacy_food,1008,1898820,49,266.0,2660000.0

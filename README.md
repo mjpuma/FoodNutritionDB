@@ -34,8 +34,10 @@ See [rights policy](docs/rights.md), [methods](docs/methods.md) and [roadmap](do
 See CITATION.cff. A versioned DOI is planned after scientific and legal release review. No DOI has yet been assigned.
 
 
-## Reporting across models
+## Commodity conversion and reporting
 
 The [versioned energy reporter](docs/model-energy-reporting.md) adds illustrative kcal equivalents to FSC, WatershedFood, AgRichterScale and Virtual Water Trade reports without changing their inputs or model logic.
+
+The [wheat, flour, and bread extraction pilot](docs/benchmarks/wheat-extraction/README.md) tests product energy, primary-crop equivalents, co-product accounting, and a FoodNutritionDB-based FSC unit check. It does not activate these factors in production modeling.
 
 See [Research Model Connections](https://mjpuma.github.io/model-connections.html) for the cross-project map.

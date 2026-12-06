@@ -1,0 +1,5 @@
+"scenario","year","allocation_rule","alpha","shock_t","factor_kcal_per_t","tolerance_t","tolerance_kcal","iterations_t","iterations_kcal","max_abs_state_diff_t","positive_trade_links_match","both_converged"
+"100_tonnes",2020,"stock_then_split",0,100,3270000,1,3270000,3,3,1.92352026529008e-08,TRUE,TRUE
+"100_tonnes",2020,"stock_then_split",1,100,3270000,1,3270000,1,1,3.82262996941896e-08,TRUE,TRUE
+"5_percent_USA",2020,"stock_then_split",0,2487559,3270000,1,3270000,7,7,2.33037026897698e-08,TRUE,TRUE
+"5_percent_USA",2020,"stock_then_split",1,2487559,3270000,1,3270000,1,1,3.82262996941896e-08,TRUE,TRUE
