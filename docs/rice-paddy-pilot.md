@@ -25,3 +25,19 @@ This example measures **potential edible output at the mill**, before accounting
 ## Cambodia-specific sensitivity
 
 The [USDA FAS Cambodia report from 2018](https://apps.fas.usda.gov/newgainapi/api/report/downloadreportbyfilename?filename=Grain+and+Feed+Annual_Phnom+Penh_Cambodia_4-16-2018.pdf#page=2) revised its national milling rate from 64% to 61%. The [ASEAN agricultural outlook's 2026 milling-rate table](https://www.aptfsis.org/wp-content/uploads/2026/11/ACO-No.-36-Final.pdf#page=135) lists 64% for Cambodia. As national assumptions of different vintages, these support a Cambodia-specific sensitivity of 610–640 kg milled rice per tonne of paddy, or 2.2265–2.3360 million kcal and 43.49–45.63 kg protein using the same illustrative SR Legacy composition. They are not measurements for the Cambodian Mekong circa 2020. Confirm the geographic and period match, moisture convention, and treatment of edible broken rice before a formal basin run.
+
+
+## Basin case: Cambodian Mekong
+
+The [USDA FAS 2021 Cambodia report, Table 1](https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Grain+and+Feed+Annual_Phnom+Penh_Cambodia_04-01-2021.pdf#page=2) uses 61% for marketing years 2019/20 through 2021/22; its reported 2020/21 estimates of 5.783 million tonnes milled and 9.480 million tonnes rough also imply 61.0%. This is a contemporaneous national accounting assumption, not a measurement of Cambodian Mekong mills. Use 61% as the reference scenario and 64% as a sensitivity rather than assigning them equal evidentiary weight.
+
+The archived WatershedFood national reconciliation table (linked above; Git blob `37851f1b7a8927d26d127e60237c5f422e41eef2`) has 9,419,707.86 tonnes of MapSPAM rice in the basin–Cambodia intersection and 11,140,432.72 tonnes nationally. It assigns 84.55% of national modeled paddy production to the basin, using the same MapSPAM product and country geometry for numerator and denominator. Calculations below assume a paddy basis, apply the named recovery once, and use the raw milled SR Legacy composition described above.
+
+| Scenario | Recovery | Million tonnes potential raw milled output | Trillion kcal | Thousand tonnes protein, flagged USDA input |
+|---|---:|---:|---:|---:|
+| Circa-2020 national reference | 61% | 5.746 | 20.97 | 409.7 |
+| Higher sensitivity | 64% | 6.029 | 22.00 | 429.8 |
+
+Recovery is a multiplier on the **origin of production**, not a claim about where the crop is milled or consumed. When recovery and composition are common to the basin and the rest of Cambodia, the basin's share of potential milled output stays 84.55%: the factors cancel. Assigning the two recovery rates to the basin and the rest of Cambodia in opposite directions gives a scenario range of 83.92%–85.17%. That is a two-rate sensitivity, not a confidence interval. No allocation to exports, feed, stocks, or local diets is modeled.
+
+Before treating the nutrient quantities as more than scenario estimates, verify moisture compatibility, edible broken rice recovery and the relevance of the selected rice composition to Cambodian varieties. This case does not alter WatershedFood inputs or results.
