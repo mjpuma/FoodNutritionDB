@@ -12,11 +12,12 @@ A reproducible research framework for food composition, agricultural commodity c
 Connect agricultural production to potential edible nutrient supply and population-level dietary requirements, while preserving food form, measurement basis, processing losses, source provenance and uncertainty.
 
 ## Status
-Development repository, not a validated dataset release or operational feeding guide. No model-ready commodity conversion factors have yet been approved.
+Development repository, not a validated dataset release or operational feeding guide. The only approved model-ready conversion factors are the FAO-based energy factors for AgRichter Scale (`reference_metadata/model_energy_factors_fao_v1.json`); no other commodity conversion factors have yet been approved.
 
 ## Components
 - USDA FoodData Central: Foundation Foods and SR Legacy, with source identifiers and derivation metadata.
-- FAO nutrient conversion: local acquisition and analysis only, pending redistribution review.
+- FAO nutrient conversion: the 2024 SUA workbook stays local, pending redistribution review. The primary cereal energy, protein and fat factors of the FAO Food Balance Sheets Handbook (2001), Annex I, are stored with citation (`reference_metadata/fao_fbs_handbook_2001_annex1_cereals.json`).
+- Approved model input: `reference_metadata/model_energy_factors_fao_v1.json` (AgRichter Scale; MapSPAM crops and USDA PSD commodities, each traced to an Annex I row or a documented derivation).
 - Commodity crosswalks: MapSPAM and FAOSTAT, with explicit harvested versus edible mass basis.
 - [Grain-equivalent reference](docs/grain-equivalent-methods.md): sourced mass factors, extraction direction, scientific review, and matching FSC input tables.
 - Emergency diet optimization: population-specific requirements, nutrient intervals, logistical constraints and transparent infeasibility diagnostics.
